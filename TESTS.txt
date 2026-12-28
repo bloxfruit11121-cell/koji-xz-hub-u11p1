@@ -1,0 +1,42 @@
+KOJI XZ HUB | Update 11 Part 1 | Local UI
+
+Test environment
+  Compiler and VM   luau-web 1.5.1 (WebAssembly)
+  Roblox fixtures  simulated service, Instance, GUI, pointer and event objects
+  Property names   checked against @rbxts/types 1.0.966
+  Game data        supplied by the user. No live data was queried.
+
+The tests below exercise the actual two Lua files with simulated Roblox objects.
+They do not certify Roblox Studio, Delta or live game compatibility.
+
+main | Luau compile PASS / forbidden symbols absent
+loader | Luau compile PASS / forbidden symbols absent
+Roblox enum references 12
+init 169 33 0 0 OK
+Sea 1 PASS | 15 tabs 22 bosses 12 islands 3 materials
+Sea 2 PASS | 15 tabs 29 bosses 8 islands 5 materials
+Sea 3 PASS | 15 tabs 14 bosses 11 islands 22 materials
+PASS | queues, conflict prevention, counters, timer and Stop All
+PASS | slider, touch drag, launcher, shortcut, screen sizes, repeated redraws
+PASS | reentry, external cleanup, unload, missing player and PlayerGui
+PASS | controlled failures handled: unavailable service, construction and event rendering
+Checked 67 class/property write pairs. Final live GUI instances 0 connections 0
+Summary [ 'PASS' ]
+
+Additional checks
+  PASS   XML parses and both embedded scripts match the source files.
+  PASS   All 22 Sea 3 materials can coexist in the queue.
+  PASS   Conditional and unknown boss intervals do not enable timed reminders.
+  PASS   ASCII sources. No anti-ban, stealth, remote calls, network code or asset IDs.
+  PASS   Normal simulated paths completed without warnings or nil-index errors.
+  PASS   Expected failure paths were contained and logged.
+  PASS   Display simulations for 1400 x 850, 390 x 740 and 810 x 368.
+  NOTE   Images in preview/ are approximate renders, not native screenshots.
+
+  PASS   Termux helper dry run under Bash and Git using a stub GitHub CLI.
+         Cancel, new main branch, file selection and existing-repo checks passed.
+
+Not tested
+  Native Roblox Studio model import, live client, Delta Executor, actual Android
+  Termux, GitHub authentication and network push. No zero-error guarantee.
+  The UI never performs game automation. Unavailable actions are disabled.

@@ -1,0 +1,1 @@
+local ok, e = pcall(function() local p = script and script.Parent if not p then return end local hub = p:WaitForChild("koji_xz_hub", 5) if hub and hub:IsA("LocalScript") then hub.Enabled = true else warn("[KOJI XZ HUB] Missing local script") end end) if not ok then warn("[KOJI XZ HUB] Error: " .. tostring(e)) end
